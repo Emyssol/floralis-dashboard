@@ -89,7 +89,7 @@ function OwnerChip({ m, flowerName, bonus = 0 }: { m: Member; flowerName: string
       {m.name}
       {/* +N é independente de isFav — dado permanente, ela pode nem estar competindo com essa flor agora */}
       {bonus > 0 && <BonusBadge pontos={bonus} />}
-      {isFav && <span title="Preferida para competição">🏆</span>}
+      {isFav && <span title="Usando na competição">🎯</span>}
     </span>
   )
 }
@@ -110,7 +110,7 @@ function OwnerRow({ m, flowerName, bonus = 0 }: { m: Member; flowerName: string;
         <p style={{ fontSize: 11, fontWeight: 600, color: "#c4a8c4", margin: 0 }}>{m.cargo}</p>
       </div>
       {bonus > 0 && <BonusBadge pontos={bonus} />}
-      {m.favorites.includes(flowerName) && <span style={{ fontSize: 15 }}>🏆</span>}
+      {m.favorites.includes(flowerName) && <span style={{ fontSize: 15 }}>🎯</span>}
     </div>
   )
 }
@@ -248,7 +248,7 @@ export default function FlowerModal({ flower, members, allMembers, missoesConclu
   // com a lista completa; members fica só como fallback de compatibilidade.
   const familyMembers = allMembers ?? members
   const owners     = familyMembers.filter((m) => m.flowers.includes(flower.name))
-  // Na seção "🏆 Preferida para competição", quem já concluiu as missões da
+  // Na seção "🎯 Preferida para competição", quem já concluiu as missões da
   // semana some — mas continua contando normalmente em "✅ Quem tem" e no card
   // de owners (que usam `owners`, sem esse filtro).
   const favorites  = familyMembers.filter(
@@ -263,7 +263,7 @@ export default function FlowerModal({ flower, members, allMembers, missoesConclu
   const bonusFor = (m: Member) => pontosExtra[m.id]?.[flower.name] ?? 0
 
   const ownersGrouped = groupByGuild(owners)
-  // Na "🏆 Preferida para competição": dentro de cada guilda, quem tem bônus
+  // Na "🎯 Preferida para competição": dentro de cada guilda, quem tem bônus
   // vem primeiro (maior pro menor), depois o resto em ordem alfabética.
   const sortFavorites = (list: Member[]) =>
     [...list].sort((a, b) => {
@@ -419,6 +419,39 @@ export default function FlowerModal({ flower, members, allMembers, missoesConclu
                 </div>
               </div>
 
+              {favorites.length > 0 && (
+                <div style={{ background: "#FFF8E8", border: "1px solid #FDE68A", borderRadius: 14, padding: "12px 14px" }}>
+                  <p style={{ fontSize: 11, fontWeight: 800, color: "#b07010", margin: "0 0 10px" }}>
+                    🎯 Usando na competição · {favorites.length} florista{favorites.length > 1 ? "s" : ""}
+                  </p>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                    {([
+                      { label: "🦋 Floralis", list: favoritesGrouped.floralis, labelColor: "#b07010", nameColor: "#92400e" },
+                      // Verde da Baby (#4a8a5a em "Quem tem") escurecido só aqui: sobre o
+                      // fundo dourado #FFF8E8 ele dava 3,9:1; #3f7a4f dá 4,8:1 (AA).
+                      { label: "🧸 Floralis Baby", list: favoritesGrouped.baby, labelColor: "#3f7a4f", nameColor: "#3f7a4f" },
+                    ] as const).map(({ label, list, labelColor, nameColor }) => (
+                      <div key={label}>
+                        <p style={{ fontSize: 10, fontWeight: 800, color: labelColor, margin: "0 0 3px" }}>{label} · {list.length}</p>
+                        {list.length > 0 ? (
+                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5 }}>
+                            {list.map((m, i) => (
+                              <span key={m.id} style={{ fontSize: 12, fontWeight: 600, color: nameColor, display: "inline-flex", alignItems: "center", gap: 3 }}>
+                                {i > 0 && <span style={{ color: "#c9a86a", marginRight: 3 }}>·</span>}
+                                {m.name}
+                                {bonusFor(m) > 0 && <BonusBadge pontos={bonusFor(m)} />}
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <p style={{ fontSize: 12, fontWeight: 600, color: "#92400e", margin: 0 }}>Nenhuma no momento</p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 5 }}>
                   <span style={{ fontSize: 11, fontWeight: 700, color: "#b89ab8" }}>Popularidade na Família Floralis</span>
@@ -455,37 +488,6 @@ export default function FlowerModal({ flower, members, allMembers, missoesConclu
                       </div>
                     </div>
                   )}
-                </div>
-              )}
-
-              {favorites.length > 0 && (
-                <div style={{ background: "#FFF8E8", border: "1px solid #FDE68A", borderRadius: 14, padding: "12px 14px" }}>
-                  <p style={{ fontSize: 11, fontWeight: 800, color: "#b07010", margin: "0 0 10px" }}>
-                    🏆 Preferida para competição · {favorites.length} florista{favorites.length > 1 ? "s" : ""}
-                  </p>
-                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                    {([
-                      { label: "🦋 Floralis", list: favoritesGrouped.floralis },
-                      { label: "🧸 Floralis Baby", list: favoritesGrouped.baby },
-                    ] as const).map(({ label, list }) => (
-                      <div key={label}>
-                        <p style={{ fontSize: 10, fontWeight: 800, color: "#b07010", margin: "0 0 3px" }}>{label} · {list.length}</p>
-                        {list.length > 0 ? (
-                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5 }}>
-                            {list.map((m, i) => (
-                              <span key={m.id} style={{ fontSize: 12, fontWeight: 600, color: "#92400e", display: "inline-flex", alignItems: "center", gap: 3 }}>
-                                {i > 0 && <span style={{ color: "#c9a86a", marginRight: 3 }}>·</span>}
-                                {m.name}
-                                {bonusFor(m) > 0 && <BonusBadge pontos={bonusFor(m)} />}
-                              </span>
-                            ))}
-                          </div>
-                        ) : (
-                          <p style={{ fontSize: 12, fontWeight: 600, color: "#92400e", margin: 0 }}>Nenhuma no momento</p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
                 </div>
               )}
 

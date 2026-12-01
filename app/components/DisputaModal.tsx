@@ -55,7 +55,7 @@ export default function DisputaModal({ flowers, members, onClose, onSelectFlower
         </div>
         <div style={{ padding: "10px 20px 14px", borderBottom: "1px solid #f5eef8", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div>
-            <h2 style={{ fontSize: 17, fontWeight: 900, color: "#d4608a", margin: 0 }}>🏆 Flores na Competição</h2>
+            <h2 style={{ fontSize: 17, fontWeight: 900, color: "#d4608a", margin: 0 }}>🎯 Flores na Competição</h2>
             <p style={{ fontSize: 11, color: "#c4a8c4", margin: "2px 0 0" }}>Apenas quem está <strong>Em Missão</strong></p>
           </div>
           <button onClick={onClose} style={{ width: 30, height: 30, borderRadius: "50%", background: "#f5eef8", color: "#b090c0", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700 }}>✕</button>

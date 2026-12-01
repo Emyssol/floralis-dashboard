@@ -60,7 +60,7 @@ export default function MeuStatusCard({ me, progresso, max, incrementing = false
           </button>
           <span style={{ fontSize: 11, fontWeight: 600, color: "#85667F" }}>
             {me.favorites.length > 0
-              ? <>🏆 {me.favorites.length} flor{me.favorites.length > 1 ? "es" : ""} · {favNames}{extra}</>
+              ? <>🎯 {me.favorites.length} flor{me.favorites.length > 1 ? "es" : ""} · {favNames}{extra}</>
               : "Nenhuma flor marcada pra competição ainda"}
           </span>
         </div>
@@ -70,7 +70,7 @@ export default function MeuStatusCard({ me, progresso, max, incrementing = false
           <button onClick={onIncrementMissao} disabled={incrementing || done} className="meu-status-btn meu-status-btn--secondary" style={{ opacity: incrementing || done ? 0.6 : 1, cursor: incrementing || done ? "not-allowed" : "pointer" }}>
             {incrementing ? "Salvando..." : "+1 missão"}
           </button>
-          <button onClick={onOpenCompetition} className="meu-status-btn meu-status-btn--primary">🏆 Atualizar competição</button>
+          <button onClick={onOpenCompetition} className="meu-status-btn meu-status-btn--primary">🎯 Atualizar competição</button>
         </div>
       </div>
 
