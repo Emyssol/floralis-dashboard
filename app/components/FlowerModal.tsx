@@ -419,6 +419,37 @@ export default function FlowerModal({ flower, members, allMembers, missoesConclu
                 </div>
               </div>
 
+              {favorites.length > 0 && (
+                <div style={{ background: "#FFF8E8", border: "1px solid #FDE68A", borderRadius: 14, padding: "12px 14px" }}>
+                  <p style={{ fontSize: 11, fontWeight: 800, color: "#b07010", margin: "0 0 10px" }}>
+                    🎯 Preferida para competição · {favorites.length} florista{favorites.length > 1 ? "s" : ""}
+                  </p>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                    {([
+                      { label: "🦋 Floralis", list: favoritesGrouped.floralis },
+                      { label: "🧸 Floralis Baby", list: favoritesGrouped.baby },
+                    ] as const).map(({ label, list }) => (
+                      <div key={label}>
+                        <p style={{ fontSize: 10, fontWeight: 800, color: "#b07010", margin: "0 0 3px" }}>{label} · {list.length}</p>
+                        {list.length > 0 ? (
+                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5 }}>
+                            {list.map((m, i) => (
+                              <span key={m.id} style={{ fontSize: 12, fontWeight: 600, color: "#92400e", display: "inline-flex", alignItems: "center", gap: 3 }}>
+                                {i > 0 && <span style={{ color: "#c9a86a", marginRight: 3 }}>·</span>}
+                                {m.name}
+                                {bonusFor(m) > 0 && <BonusBadge pontos={bonusFor(m)} />}
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <p style={{ fontSize: 12, fontWeight: 600, color: "#92400e", margin: 0 }}>Nenhuma no momento</p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 5 }}>
                   <span style={{ fontSize: 11, fontWeight: 700, color: "#b89ab8" }}>Popularidade na Família Floralis</span>
@@ -455,37 +486,6 @@ export default function FlowerModal({ flower, members, allMembers, missoesConclu
                       </div>
                     </div>
                   )}
-                </div>
-              )}
-
-              {favorites.length > 0 && (
-                <div style={{ background: "#FFF8E8", border: "1px solid #FDE68A", borderRadius: 14, padding: "12px 14px" }}>
-                  <p style={{ fontSize: 11, fontWeight: 800, color: "#b07010", margin: "0 0 10px" }}>
-                    🎯 Preferida para competição · {favorites.length} florista{favorites.length > 1 ? "s" : ""}
-                  </p>
-                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                    {([
-                      { label: "🦋 Floralis", list: favoritesGrouped.floralis },
-                      { label: "🧸 Floralis Baby", list: favoritesGrouped.baby },
-                    ] as const).map(({ label, list }) => (
-                      <div key={label}>
-                        <p style={{ fontSize: 10, fontWeight: 800, color: "#b07010", margin: "0 0 3px" }}>{label} · {list.length}</p>
-                        {list.length > 0 ? (
-                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5 }}>
-                            {list.map((m, i) => (
-                              <span key={m.id} style={{ fontSize: 12, fontWeight: 600, color: "#92400e", display: "inline-flex", alignItems: "center", gap: 3 }}>
-                                {i > 0 && <span style={{ color: "#c9a86a", marginRight: 3 }}>·</span>}
-                                {m.name}
-                                {bonusFor(m) > 0 && <BonusBadge pontos={bonusFor(m)} />}
-                              </span>
-                            ))}
-                          </div>
-                        ) : (
-                          <p style={{ fontSize: 12, fontWeight: 600, color: "#92400e", margin: 0 }}>Nenhuma no momento</p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
                 </div>
               )}
 
