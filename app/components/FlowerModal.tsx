@@ -426,15 +426,17 @@ export default function FlowerModal({ flower, members, allMembers, missoesConclu
                   </p>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     {([
-                      { label: "🦋 Floralis", list: favoritesGrouped.floralis },
-                      { label: "🧸 Floralis Baby", list: favoritesGrouped.baby },
-                    ] as const).map(({ label, list }) => (
+                      { label: "🦋 Floralis", list: favoritesGrouped.floralis, labelColor: "#b07010", nameColor: "#92400e" },
+                      // Verde da Baby (#4a8a5a em "Quem tem") escurecido só aqui: sobre o
+                      // fundo dourado #FFF8E8 ele dava 3,9:1; #3f7a4f dá 4,8:1 (AA).
+                      { label: "🧸 Floralis Baby", list: favoritesGrouped.baby, labelColor: "#3f7a4f", nameColor: "#3f7a4f" },
+                    ] as const).map(({ label, list, labelColor, nameColor }) => (
                       <div key={label}>
-                        <p style={{ fontSize: 10, fontWeight: 800, color: "#b07010", margin: "0 0 3px" }}>{label} · {list.length}</p>
+                        <p style={{ fontSize: 10, fontWeight: 800, color: labelColor, margin: "0 0 3px" }}>{label} · {list.length}</p>
                         {list.length > 0 ? (
                           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5 }}>
                             {list.map((m, i) => (
-                              <span key={m.id} style={{ fontSize: 12, fontWeight: 600, color: "#92400e", display: "inline-flex", alignItems: "center", gap: 3 }}>
+                              <span key={m.id} style={{ fontSize: 12, fontWeight: 600, color: nameColor, display: "inline-flex", alignItems: "center", gap: 3 }}>
                                 {i > 0 && <span style={{ color: "#c9a86a", marginRight: 3 }}>·</span>}
                                 {m.name}
                                 {bonusFor(m) > 0 && <BonusBadge pontos={bonusFor(m)} />}
