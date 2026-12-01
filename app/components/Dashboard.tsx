@@ -652,7 +652,7 @@ export default function Dashboard({ flowers, members, missoesConcluidas = [], mi
 
           {/* 📖 Florapédia — banner link para Notion */}
           <a
-            href="https://regular-swim-966.notion.site/FLORAP-DIA-383210e177188055b455d5796ab5b24e"
+            href="https://beacons.ai/florapedia"
             target="_blank"
             rel="noopener noreferrer"
             style={{ display: "block", textDecoration: "none", marginBottom: 8 }}
