@@ -61,7 +61,7 @@ export default function MiniFlowerCard({ flower, selected = false, locked = fals
 
         {bonus > 0 && (
           // Estrela — ícone padronizado de bônus/pontos extras em todo o app
-          // (coração já é raridade UR, troféu já é "preferida pra competição").
+          // (coração já é raridade UR, alvo já é "preferida pra competição").
           <span style={{
             position: "absolute", top: 6, left: 6,
             background: "#FDF3E1", color: "#A6690F", border: "1px solid #EAA82C",

@@ -49,7 +49,7 @@ export default function ProfileMenu({ me, onOpenProgressModal, onOpenOwned, onOp
 
   const items: { key: string; label: string; onClick: () => void }[] = [
     { key: "owned",      label: "🌸 Adicionar flores",              onClick: onOpenOwned },
-    { key: "competicao", label: "🏆 Atualizar flores da competição", onClick: onOpenCompetition },
+    { key: "competicao", label: "🎯 Atualizar flores da competição", onClick: onOpenCompetition },
     { key: "missoes",    label: "✏️ Atualizar progresso de missões",  onClick: onOpenProgressModal },
     { key: "pontos",     label: "⭐ Atualizar pontos extras",        onClick: onOpenPontos },
   ]

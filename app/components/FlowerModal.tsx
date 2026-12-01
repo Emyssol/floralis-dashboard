@@ -89,7 +89,7 @@ function OwnerChip({ m, flowerName, bonus = 0 }: { m: Member; flowerName: string
       {m.name}
       {/* +N é independente de isFav — dado permanente, ela pode nem estar competindo com essa flor agora */}
       {bonus > 0 && <BonusBadge pontos={bonus} />}
-      {isFav && <span title="Preferida para competição">🏆</span>}
+      {isFav && <span title="Preferida para competição">🎯</span>}
     </span>
   )
 }
@@ -110,7 +110,7 @@ function OwnerRow({ m, flowerName, bonus = 0 }: { m: Member; flowerName: string;
         <p style={{ fontSize: 11, fontWeight: 600, color: "#c4a8c4", margin: 0 }}>{m.cargo}</p>
       </div>
       {bonus > 0 && <BonusBadge pontos={bonus} />}
-      {m.favorites.includes(flowerName) && <span style={{ fontSize: 15 }}>🏆</span>}
+      {m.favorites.includes(flowerName) && <span style={{ fontSize: 15 }}>🎯</span>}
     </div>
   )
 }
@@ -248,7 +248,7 @@ export default function FlowerModal({ flower, members, allMembers, missoesConclu
   // com a lista completa; members fica só como fallback de compatibilidade.
   const familyMembers = allMembers ?? members
   const owners     = familyMembers.filter((m) => m.flowers.includes(flower.name))
-  // Na seção "🏆 Preferida para competição", quem já concluiu as missões da
+  // Na seção "🎯 Preferida para competição", quem já concluiu as missões da
   // semana some — mas continua contando normalmente em "✅ Quem tem" e no card
   // de owners (que usam `owners`, sem esse filtro).
   const favorites  = familyMembers.filter(
@@ -263,7 +263,7 @@ export default function FlowerModal({ flower, members, allMembers, missoesConclu
   const bonusFor = (m: Member) => pontosExtra[m.id]?.[flower.name] ?? 0
 
   const ownersGrouped = groupByGuild(owners)
-  // Na "🏆 Preferida para competição": dentro de cada guilda, quem tem bônus
+  // Na "🎯 Preferida para competição": dentro de cada guilda, quem tem bônus
   // vem primeiro (maior pro menor), depois o resto em ordem alfabética.
   const sortFavorites = (list: Member[]) =>
     [...list].sort((a, b) => {
@@ -461,7 +461,7 @@ export default function FlowerModal({ flower, members, allMembers, missoesConclu
               {favorites.length > 0 && (
                 <div style={{ background: "#FFF8E8", border: "1px solid #FDE68A", borderRadius: 14, padding: "12px 14px" }}>
                   <p style={{ fontSize: 11, fontWeight: 800, color: "#b07010", margin: "0 0 10px" }}>
-                    🏆 Preferida para competição · {favorites.length} florista{favorites.length > 1 ? "s" : ""}
+                    🎯 Preferida para competição · {favorites.length} florista{favorites.length > 1 ? "s" : ""}
                   </p>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     {([

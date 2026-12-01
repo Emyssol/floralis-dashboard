@@ -172,7 +172,7 @@ function CompetitionModal({ flowers, members, missoesConcluidas, onClose }: { fl
         {/* Header */}
         <div style={{ padding: "10px 20px 14px", borderBottom: "1px solid #f5eef8", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div>
-            <h2 style={{ fontSize: 17, fontWeight: 900, color: "#9B7FCC", margin: 0 }}>🏆 Flores na Competição</h2>
+            <h2 style={{ fontSize: 17, fontWeight: 900, color: "#9B7FCC", margin: 0 }}>🎯 Flores na Competição</h2>
             <p style={{ fontSize: 11, color: "#c4a8c4", margin: "2px 0 0" }}>
               <strong style={{ color: "#9B7FCC" }}>{total}</strong> flores · apenas floristas Em Missão
             </p>

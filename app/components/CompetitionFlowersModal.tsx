@@ -91,7 +91,7 @@ export default function CompetitionFlowersModal({ member, flowers, pontosExtra =
           <div style={{ padding: "10px 20px 14px", borderBottom: "1px solid #f5eef8", display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0 }}>
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <h2 style={{ fontSize: 17, fontWeight: 900, color: "#9B7FCC", margin: 0 }}>🏆 Atualizar flores da competição</h2>
+                <h2 style={{ fontSize: 17, fontWeight: 900, color: "#9B7FCC", margin: 0 }}>🎯 Atualizar flores da competição</h2>
                 <InfoTooltip text="Escolha quais das suas flores estão valendo pontos na disputa desta semana. Só flores que você já marcou como suas podem entrar aqui." />
               </div>
               <p style={{ fontSize: 11, color: "#c4a8c4", margin: "2px 0 0" }}>{favorites.size} selecionada{favorites.size !== 1 ? "s" : ""} · flores sem 🔒 são as que você já tem</p>
