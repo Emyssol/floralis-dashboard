@@ -22,7 +22,7 @@ const titles: Record<NonNullable<StatModalType>, { icon: string; label: string; 
   ur:        { icon: "❤️", label: "Flores UR na Guilda",        color: "#c0304a" },
   ssr:       { icon: "💛", label: "Flores SSR na Guilda",       color: "#b07010" },
   unicas:    { icon: "✨", label: "Flores Exclusivas (1 dono)", color: "#6040a0" },
-  colecao:   { icon: "🎯", label: "Progresso da Coleção",       color: "#1a8a3a" },
+  colecao:   { icon: "📚", label: "Progresso da Coleção",       color: "#1a8a3a" },
   sem_dono:  { icon: "🌿", label: "Flores que Ninguém Tem",     color: "#059669" },
   missoes:   { icon: "🎯", label: "Flores na Competição",         color: "#d4608a" },
 }
