@@ -89,7 +89,7 @@ function OwnerChip({ m, flowerName, bonus = 0 }: { m: Member; flowerName: string
       {m.name}
       {/* +N é independente de isFav — dado permanente, ela pode nem estar competindo com essa flor agora */}
       {bonus > 0 && <BonusBadge pontos={bonus} />}
-      {isFav && <span title="Preferida para competição">🎯</span>}
+      {isFav && <span title="Usando na competição">🎯</span>}
     </span>
   )
 }
@@ -422,7 +422,7 @@ export default function FlowerModal({ flower, members, allMembers, missoesConclu
               {favorites.length > 0 && (
                 <div style={{ background: "#FFF8E8", border: "1px solid #FDE68A", borderRadius: 14, padding: "12px 14px" }}>
                   <p style={{ fontSize: 11, fontWeight: 800, color: "#b07010", margin: "0 0 10px" }}>
-                    🎯 Preferida para competição · {favorites.length} florista{favorites.length > 1 ? "s" : ""}
+                    🎯 Usando na competição · {favorites.length} florista{favorites.length > 1 ? "s" : ""}
                   </p>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     {([
