@@ -8,7 +8,7 @@ Leitura de 27–28/12/2026, com `npm run notion:inspect` (token somente leitura)
 
 1. **Com os nomes de cargo da duplicata, ninguém é admin no app.** A sessão guarda o cargo com emoji (`👑 Líder`) e `CARGOS_ADMIN` compara com `Líder`. Confira no oficial (seção 3.2).
 2. **157 posses não aparecem no app.** Elas existem no lado da florista e faltam no lado da flor, que é o que o app lê. São 5 floristas; numa delas, 136 contra 20 (seção 5).
-3. **Nenhum e-mail está nas duas guildas.** O caso de conta dupla não existe nesta duplicata (seção 3.1).
+3. **Nenhum e-mail está nas duas guildas entre as ativas.** Uma arquivada da Baby tem o e-mail de uma ativa da Matriz (seções 3.1 e 7).
 4. **18 flores estão na competição sem posse**, em 4 floristas. O schema atual não comporta isso (seção 5).
 5. **8 das 39 arquivadas não têm guilda nem cargo**, que são obrigatórios no schema (seção 7).
 6. **A base Solicitações está vazia** e nenhuma tela do app lista ou resolve solicitações (seção 6).
@@ -166,10 +166,15 @@ Por florista: posse de 0 a 555 flores (mediana 103); competição de 0 a 42 (med
 | Cargo | opções diferentes: `💎 Co-líder` e `🧸 Floralis Baby` como cargo (as duas sem uso) |
 | Dados | 2.496 posses e 430 flores de competição preservadas |
 
-Situação: 20 Baby, 11 Matriz e **8 sem guilda, cargo nem status**. Dessas 8, uma tem e-mail e uma tem ID de jogador, mas todas têm flores. Uma arquivada também está em Floristas (mesmo e-mail e mesmo ID).
+Situação: 20 Baby, 11 Matriz e **8 sem guilda, cargo nem status**. Dessas 8, uma tem e-mail e uma tem ID de jogador, mas todas têm flores.
+
+**Duas arquivadas coincidem com uma ativa, cada uma em um só dado** (correção: a primeira versão dizia que era uma só, com e-mail e ID iguais):
+- **Caso A:** a arquivada …2f51 tem o mesmo ID de jogador da ativa …0462. As duas são da Baby; e-mail e nick são diferentes. Não é importada.
+- **Caso B:** a arquivada …8280 (Baby) tem o mesmo e-mail da ativa …981d (Matriz). ID de jogador e nick são diferentes. É importada.
 
 **Mapeamento proposto:** mesma tabela, com `ativo = false`, `is_admin = false` e sem senha. As posses são importadas e as flores da competição não.
-- A que também está ativa não é importada; vale a página ativa.
+- Não é importada a que tem o ID de jogador **ou** o e-mail de uma ativa da mesma guilda; vale a página ativa. Em guildas diferentes, é importada.
+- **Etapa 3:** a busca de login por e-mail deve filtrar `ativo = true`, porque um e-mail pode estar também numa conta arquivada (caso B).
 - As 8 sem guilda precisam da sua decisão (seção 13).
 
 ## 8. Inconsistências

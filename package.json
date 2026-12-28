@@ -11,7 +11,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx scripts/seed.ts",
-    "notion:inspect": "tsx scripts/notion-inspect.ts"
+    "notion:inspect": "tsx scripts/notion-inspect.ts",
+    "import:notion": "tsx scripts/importar-notion.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

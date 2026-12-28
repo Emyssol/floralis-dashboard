@@ -37,10 +37,15 @@ export function carregarEnvDoBanco() {
   exigirDev(process.env)
 }
 
-// Mensagem de erro sem connection strings nem hosts do Neon.
+// Mensagem de erro sem connection strings, hosts do Neon nem os dados da
+// consulta: o Drizzle põe todos os parâmetros (e-mails, hashes) na mensagem.
 export function erroSeguro(erro: unknown): string {
   const partes: string[] = []
-  for (let e = erro; e instanceof Error; e = e.cause) partes.push(e.message)
+  for (let e = erro; e instanceof Error; e = e.cause) {
+    const { code, constraint } = e as { code?: string; constraint?: string }
+    const texto = e.message.startsWith("Failed query:") ? "Consulta recusada pelo banco" : e.message
+    partes.push([texto, code, constraint].filter(Boolean).join(" — "))
+  }
   return (partes.join(" | ") || String(erro))
     .replace(/postgres(ql)?:\/\/\S+/gi, "[url oculta]")
     .replace(/[\w.-]+\.neon\.tech/gi, "[host oculto]")
