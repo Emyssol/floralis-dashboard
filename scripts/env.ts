@@ -2,14 +2,14 @@ import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { parseEnv } from "node:util"
 
-const PERMITIDAS = ["DATABASE_URL", "DATABASE_URL_UNPOOLED"] as const
+const POSTGRES = ["DATABASE_URL", "DATABASE_URL_UNPOOLED"]
 
-// Põe em process.env apenas as variáveis do Postgres. As demais variáveis do
-// .env.local (Notion, Redis, Auth) ficam de fora dos scripts. O arquivo tem
-// prioridade sobre o shell, para nunca usar outra connection string por engano.
-export function carregarEnv() {
+// Põe em process.env apenas as variáveis pedidas (por padrão, só as do
+// Postgres); as demais do .env.local ficam de fora do script. O arquivo tem
+// prioridade sobre o shell, para nunca usar outro banco ou token por engano.
+export function carregarEnv(nomes: readonly string[] = POSTGRES) {
   const arquivo = parseEnv(readFileSync(resolve(process.cwd(), ".env.local"), "utf8"))
-  for (const nome of PERMITIDAS) {
+  for (const nome of nomes) {
     const valor = arquivo[nome]
     if (valor) process.env[nome] = valor
     else delete process.env[nome]
