@@ -1,7 +1,7 @@
 import { defineConfig } from "drizzle-kit"
-import { carregarEnv } from "./scripts/env"
+import { carregarEnvDoBanco } from "./scripts/env"
 
-carregarEnv()
+carregarEnvDoBanco()
 
 export default defineConfig({
   dialect: "postgresql",

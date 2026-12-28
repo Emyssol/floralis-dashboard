@@ -8,6 +8,13 @@
       "when": 1798464995249,
       "tag": "0000_fundacao",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798476056847,
+      "tag": "0001_admin_semanas_alertas",
+      "breakpoints": true
     }
   ]
 }

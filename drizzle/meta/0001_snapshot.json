@@ -1,0 +1,999 @@
+{
+  "id": "0dd71485-6221-443d-884f-a99bb909ff7a",
+  "prevId": "85e23849-96a0-4d12-b100-8f192763689f",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.auditoria": {
+      "name": "auditoria",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "ator_id": {
+          "name": "ator_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "acao": {
+          "name": "acao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "entidade": {
+          "name": "entidade",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "entidade_id": {
+          "name": "entidade_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "antes": {
+          "name": "antes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "depois": {
+          "name": "depois",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "auditoria_entidade_idx": {
+          "name": "auditoria_entidade_idx",
+          "columns": [
+            {
+              "expression": "entidade",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "entidade_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "auditoria_criado_em_idx": {
+          "name": "auditoria_criado_em_idx",
+          "columns": [
+            {
+              "expression": "criado_em",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "auditoria_ator_id_floristas_id_fk": {
+          "name": "auditoria_ator_id_floristas_id_fk",
+          "tableFrom": "auditoria",
+          "tableTo": "floristas",
+          "columnsFrom": [
+            "ator_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.config": {
+      "name": "config",
+      "schema": "",
+      "columns": {
+        "chave": {
+          "name": "chave",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "valor": {
+          "name": "valor",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "atualizado_por": {
+          "name": "atualizado_por",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "config_atualizado_por_floristas_id_fk": {
+          "name": "config_atualizado_por_floristas_id_fk",
+          "tableFrom": "config",
+          "tableTo": "floristas",
+          "columnsFrom": [
+            "atualizado_por"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.flores": {
+      "name": "flores",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "notion_id": {
+          "name": "notion_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "raridade": {
+          "name": "raridade",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pontos_base": {
+          "name": "pontos_base",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "origem": {
+          "name": "origem",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "imagem_url": {
+          "name": "imagem_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "primeira_aparicao": {
+          "name": "primeira_aparicao",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ativa": {
+          "name": "ativa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "flores_nome_unique": {
+          "name": "flores_nome_unique",
+          "columns": [
+            {
+              "expression": "lower(\"nome\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "flores_notion_id_unique": {
+          "name": "flores_notion_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "notion_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "flores_raridade_check": {
+          "name": "flores_raridade_check",
+          "value": "\"flores\".\"raridade\" in ('UR', 'SSR', 'SR', 'R', 'N')"
+        },
+        "flores_pontos_base_check": {
+          "name": "flores_pontos_base_check",
+          "value": "\"flores\".\"pontos_base\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.florista_flores": {
+      "name": "florista_flores",
+      "schema": "",
+      "columns": {
+        "florista_id": {
+          "name": "florista_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "flor_id": {
+          "name": "flor_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "na_competicao": {
+          "name": "na_competicao",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "pontos_extra": {
+          "name": "pontos_extra",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "florista_flores_flor_id_idx": {
+          "name": "florista_flores_flor_id_idx",
+          "columns": [
+            {
+              "expression": "flor_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "florista_flores_florista_id_floristas_id_fk": {
+          "name": "florista_flores_florista_id_floristas_id_fk",
+          "tableFrom": "florista_flores",
+          "tableTo": "floristas",
+          "columnsFrom": [
+            "florista_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "florista_flores_flor_id_flores_id_fk": {
+          "name": "florista_flores_flor_id_flores_id_fk",
+          "tableFrom": "florista_flores",
+          "tableTo": "flores",
+          "columnsFrom": [
+            "flor_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "florista_flores_florista_id_flor_id_pk": {
+          "name": "florista_flores_florista_id_flor_id_pk",
+          "columns": [
+            "florista_id",
+            "flor_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "florista_flores_pontos_extra_check": {
+          "name": "florista_flores_pontos_extra_check",
+          "value": "\"florista_flores\".\"pontos_extra\" between 0 and 4"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.floristas": {
+      "name": "floristas",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "notion_id": {
+          "name": "notion_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "game_id": {
+          "name": "game_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "guilda_id": {
+          "name": "guilda_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cargo": {
+          "name": "cargo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_admin": {
+          "name": "is_admin",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "senha_hash": {
+          "name": "senha_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "desativada_em": {
+          "name": "desativada_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "flores_atualizadas_em": {
+          "name": "flores_atualizadas_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "avatar_url": {
+          "name": "avatar_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bio": {
+          "name": "bio",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aniversario": {
+          "name": "aniversario",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "membro_desde": {
+          "name": "membro_desde",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "floristas_email_guilda_unique": {
+          "name": "floristas_email_guilda_unique",
+          "columns": [
+            {
+              "expression": "lower(\"email\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "guilda_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"floristas\".\"email\" is not null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "floristas_guilda_id_idx": {
+          "name": "floristas_guilda_id_idx",
+          "columns": [
+            {
+              "expression": "guilda_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "floristas_guilda_id_guildas_id_fk": {
+          "name": "floristas_guilda_id_guildas_id_fk",
+          "tableFrom": "floristas",
+          "tableTo": "guildas",
+          "columnsFrom": [
+            "guilda_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "floristas_notion_id_unique": {
+          "name": "floristas_notion_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "notion_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "floristas_cargo_check": {
+          "name": "floristas_cargo_check",
+          "value": "\"floristas\".\"cargo\" in ('Líder', 'Co-líder', 'Ancião', 'Elite', 'Membro')"
+        },
+        "floristas_email_minusculo_check": {
+          "name": "floristas_email_minusculo_check",
+          "value": "\"floristas\".\"email\" = lower(\"floristas\".\"email\")"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.guildas": {
+      "name": "guildas",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "missoes_semanais": {
+          "name": "missoes_semanais",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "guildas_slug_unique": {
+          "name": "guildas_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "guildas_missoes_semanais_check": {
+          "name": "guildas_missoes_semanais_check",
+          "value": "\"guildas\".\"missoes_semanais\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.missoes_semana": {
+      "name": "missoes_semana",
+      "schema": "",
+      "columns": {
+        "florista_id": {
+          "name": "florista_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "semana_id": {
+          "name": "semana_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "guilda_id": {
+          "name": "guilda_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "progresso": {
+          "name": "progresso",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "progresso_atualizado_em": {
+          "name": "progresso_atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "concluida_em": {
+          "name": "concluida_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "missoes_semana_semana_guilda_idx": {
+          "name": "missoes_semana_semana_guilda_idx",
+          "columns": [
+            {
+              "expression": "semana_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "guilda_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "missoes_semana_florista_id_floristas_id_fk": {
+          "name": "missoes_semana_florista_id_floristas_id_fk",
+          "tableFrom": "missoes_semana",
+          "tableTo": "floristas",
+          "columnsFrom": [
+            "florista_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "missoes_semana_semana_guilda_fk": {
+          "name": "missoes_semana_semana_guilda_fk",
+          "tableFrom": "missoes_semana",
+          "tableTo": "semana_guildas",
+          "columnsFrom": [
+            "semana_id",
+            "guilda_id"
+          ],
+          "columnsTo": [
+            "semana_id",
+            "guilda_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "missoes_semana_florista_id_semana_id_pk": {
+          "name": "missoes_semana_florista_id_semana_id_pk",
+          "columns": [
+            "florista_id",
+            "semana_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "missoes_semana_progresso_check": {
+          "name": "missoes_semana_progresso_check",
+          "value": "\"missoes_semana\".\"progresso\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.semana_guildas": {
+      "name": "semana_guildas",
+      "schema": "",
+      "columns": {
+        "semana_id": {
+          "name": "semana_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "guilda_id": {
+          "name": "guilda_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "modo": {
+          "name": "modo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'competicao'"
+        },
+        "missoes_total": {
+          "name": "missoes_total",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "semana_guildas_semana_id_semanas_id_fk": {
+          "name": "semana_guildas_semana_id_semanas_id_fk",
+          "tableFrom": "semana_guildas",
+          "tableTo": "semanas",
+          "columnsFrom": [
+            "semana_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "semana_guildas_guilda_id_guildas_id_fk": {
+          "name": "semana_guildas_guilda_id_guildas_id_fk",
+          "tableFrom": "semana_guildas",
+          "tableTo": "guildas",
+          "columnsFrom": [
+            "guilda_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "semana_guildas_semana_id_guilda_id_pk": {
+          "name": "semana_guildas_semana_id_guilda_id_pk",
+          "columns": [
+            "semana_id",
+            "guilda_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "semana_guildas_modo_check": {
+          "name": "semana_guildas_modo_check",
+          "value": "\"semana_guildas\".\"modo\" in ('competicao', 'descanso')"
+        },
+        "semana_guildas_missoes_total_check": {
+          "name": "semana_guildas_missoes_total_check",
+          "value": "\"semana_guildas\".\"missoes_total\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.semanas": {
+      "name": "semanas",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "rotulo": {
+          "name": "rotulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "inicio": {
+          "name": "inicio",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fim": {
+          "name": "fim",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'planejada'"
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "semanas_uma_aberta_unique": {
+          "name": "semanas_uma_aberta_unique",
+          "columns": [
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"semanas\".\"status\" = 'aberta'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "semanas_uma_planejada_unique": {
+          "name": "semanas_uma_planejada_unique",
+          "columns": [
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"semanas\".\"status\" = 'planejada'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "semanas_status_check": {
+          "name": "semanas_status_check",
+          "value": "\"semanas\".\"status\" in ('planejada', 'aberta', 'encerrada')"
+        },
+        "semanas_periodo_check": {
+          "name": "semanas_periodo_check",
+          "value": "\"semanas\".\"fim\" is null or \"semanas\".\"fim\" > \"semanas\".\"inicio\""
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
